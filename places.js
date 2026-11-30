@@ -146,4 +146,13 @@ const PLACES = [
     instagram: "https://www.instagram.com/ahn.mak/",
     mapQuery: "안씨막걸리",
   },
+  {
+    name: "Zest",
+    category: "Bars",
+    area: "Cheongdam",
+    desc: "Zero-waste cocktail bar using Korean seasonal produce. Ranked No.7 on World's 50 Best Bars. Book on CatchTable.",
+    tried: false,
+    instagram: "https://www.instagram.com/zest.seoul/",
+    mapQuery: "제스트 청담",
+  },
 ];
