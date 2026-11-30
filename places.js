@@ -192,4 +192,14 @@ const PLACES = [
     instagram: "https://www.instagram.com/myeonseoul/",
     mapQuery: "면서울",
   },
+  {
+    name: "Laurel Clinic",
+    category: "Others",
+    area: "Cheongdam",
+    desc: "Skin clinic specialising in lifting treatments (Ulthera, Thermage and its own signature programs). Closed Sundays and public holidays. English contact via WhatsApp.",
+    tried: true,
+    note: "Book ahead for a consultation; if you do a procedure, plan for about 1.5 hours there. A little on the expensive side for Seoul but it was a good experience.",
+    website: "https://laurelclinicseoul.com/",
+    mapQuery: "로렐의원 청담",
+  },
 ];

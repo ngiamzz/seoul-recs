@@ -41,6 +41,8 @@ def card(p):
     tag = tried_label(p)
     links = ([f'<a class="ig" href="{e(p["instagram"])}" target="_blank" rel="noopener">Instagram</a>']
              if p.get("instagram") else [])
+    if p.get("website"):
+        links.append(f'<a href="{e(p["website"])}" target="_blank" rel="noopener">Website</a>')
     links += [f'<a href="{e(naver)}" target="_blank" rel="noopener">Naver Map</a>',
               f'<a href="{e(google)}" target="_blank" rel="noopener">Google Maps</a>']
     return "".join([
@@ -83,6 +85,8 @@ def build_txt(places):
                 out.append(f'  Our take: {p["note"]}')
             if p.get("instagram"):
                 out.append(f'  Instagram: {p["instagram"]}')
+            if p.get("website"):
+                out.append(f'  Website: {p["website"]}')
             out += [f"  Naver Map: {naver}", f"  Google Maps: {google}", ""]
     return "\n".join(out)
 
