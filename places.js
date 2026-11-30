@@ -33,4 +33,11 @@ const PLACES = [
     note: "Drinks were ok, but the food is excellent and creative — modern fusion.",
     mapQuery: "Mr Ahn's Craft Makgeolli Seoul",
   },
+  {
+    name: "Jungsik",
+    category: "Restaurants",
+    area: "Cheongdam",
+    note: "Michelin-starred modern Korean. Really nice, and not a crazy price for Michelin.",
+    mapQuery: "Jungsik Seoul",
+  },
 ];
