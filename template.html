@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seoul Recommendations</title>
 <meta name="description" content="Seoul restaurant, bar and cafe recommendations with Instagram and map links. Plain-text version: places.txt">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="alternate" type="text/plain" href="places.txt" title="Plain-text list">
 <style>
   :root { --bg:#faf8f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --accent:#d6336c; --line:#eae6e1; }
@@ -25,6 +26,13 @@
   .card p.desc { color:var(--muted); font-size:14px; margin:4px 0 6px; }
   .card p.note { margin:0 0 10px; }
   .card p.note::before { content:"Our take: "; font-weight:600; }
+  #map { height:340px; border-radius:12px; border:1px solid var(--line); margin-bottom:12px; z-index:0; }
+  .leaflet-popup-content { margin:10px 12px; min-width:220px; }
+  .leaflet-popup-content .card { border:0; padding:0; margin:0; }
+  .leaflet-popup-content .card h3 { font-size:16px; }
+  .leaflet-popup-content .card p { margin:4px 0 8px; }
+  .card p.booknote { font-size:13px; color:var(--muted); margin:0 0 10px; }
+  .links a.book { color:#c2410c; border-color:#fed7aa; }
   .card p { margin:6px 0 10px; }
   .links { display:flex; flex-wrap:wrap; gap:8px; }
   .links a { font-size:14px; text-decoration:none; padding:5px 11px; border-radius:8px; border:1px solid var(--line); color:var(--ink); }
@@ -36,15 +44,36 @@
 <main>
   <h1>Seoul Recommendations</h1>
   <p class="sub">Places we loved (and a few we were told about). Tap a link to open Instagram, the website or the map.</p>
+  <div id="map"></div>
   <nav class="filters" id="filters">{{FILTERS}}</nav>
   <div id="list">{{LIST}}</div>
 </main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+  const PINS = {{PINS}};
+  const map = L.map("map", { scrollWheelZoom: false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  const markers = PINS.map(p => ({ c: p.c, m: L.circleMarker([p.lat, p.lng], {
+    radius: 8, color: "#fff", weight: 2, fillColor: p.color, fillOpacity: 0.95,
+  }).bindPopup(p.html) }));
+  function showPins(c) {
+    const shown = markers.filter(x => c === "All" || x.c === c);
+    markers.forEach(x => shown.includes(x) ? x.m.addTo(map) : x.m.remove());
+    if (shown.length) map.fitBounds(L.featureGroup(shown.map(x => x.m)).getBounds(), { padding: [24, 24], maxZoom: 15 });
+  }
+  showPins("All");
+  document.querySelectorAll("#filters button").forEach(b => {
+    const color = PINS.find(p => p.c === b.dataset.c)?.color;
+    if (color) b.insertAdjacentHTML("afterbegin", `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};margin-right:6px"></span>`);
+  });
   document.getElementById("filters").addEventListener("click", e => {
-    const c = e.target.dataset.c;
+    const btn = e.target.closest("button"); const c = btn && btn.dataset.c;
     if (!c) return;
-    document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("active", b === e.target));
+    document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("active", b === btn));
     document.querySelectorAll("#list section").forEach(s => s.hidden = c !== "All" && s.dataset.c !== c);
+    showPins(c);
   });
 </script>
 </body>

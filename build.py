@@ -5,6 +5,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).parent
 ORDER = ["Restaurants", "Bars", "Cafes & Desserts", "Others"]
+COLORS = {"Restaurants": "#d6336c", "Bars": "#6741d9", "Cafes & Desserts": "#e8590c", "Others": "#1c7ed6"}
 
 
 def load_places():
@@ -20,6 +21,14 @@ def map_links(p):
     q = quote(p.get("mapQuery") or f'{p["name"]} Seoul')
     return (f"https://map.naver.com/p/search/{q}",
             f"https://www.google.com/maps/search/?api=1&query={q}")
+
+
+def booking_label(url):
+    if "catchtable" in url:
+        return "CatchTable"
+    if "booking.naver" in url:
+        return "Naver Booking"
+    return "Reserve"
 
 
 def tried_label(p):
@@ -41,6 +50,8 @@ def card(p):
     tag = tried_label(p)
     links = ([f'<a class="ig" href="{e(p["instagram"])}" target="_blank" rel="noopener">Instagram</a>']
              if p.get("instagram") else [])
+    if p.get("booking"):
+        links.append(f'<a class="book" href="{e(p["booking"])}" target="_blank" rel="noopener">{booking_label(p["booking"])}</a>')
     if p.get("website"):
         links.append(f'<a href="{e(p["website"])}" target="_blank" rel="noopener">Website</a>')
     links += [f'<a href="{e(naver)}" target="_blank" rel="noopener">Naver Map</a>',
@@ -52,6 +63,7 @@ def card(p):
         "</h3>",
         f'<p class="desc">{e(p["desc"])}</p>' if p.get("desc") else "",
         f'<p class="note">{e(p["note"])}</p>' if p.get("note") else "",
+        f'<p class="booknote">{e(p["bookingNote"])}</p>' if p.get("bookingNote") else "",
         f'<div class="links">{"".join(links)}</div></div>',
     ])
 
@@ -64,8 +76,13 @@ def build_html(places):
     sections = "\n".join(
         f'<section data-c="{html.escape(c)}"><h2>{html.escape(c)}</h2>{"".join(card(p) for p in items)}</section>'
         for c, items in groups)
+    pins = [{"c": p["category"], "lat": p["lat"], "lng": p["lng"],
+             "color": COLORS.get(p["category"], "#495057"), "html": card(p)}
+            for p in places if p.get("lat") is not None]
+    pins_json = json.dumps(pins, ensure_ascii=False).replace("</", "<\\/")
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
-    return tpl.replace("{{FILTERS}}", filters).replace("{{LIST}}", sections)
+    return (tpl.replace("{{FILTERS}}", filters).replace("{{LIST}}", sections)
+            .replace("{{PINS}}", pins_json))
 
 
 def build_txt(places):
@@ -85,6 +102,10 @@ def build_txt(places):
                 out.append(f'  Our take: {p["note"]}')
             if p.get("instagram"):
                 out.append(f'  Instagram: {p["instagram"]}')
+            if p.get("bookingNote"):
+                out.append(f'  Booking: {p["bookingNote"]}')
+            if p.get("booking"):
+                out.append(f'  {booking_label(p["booking"])}: {p["booking"]}')
             if p.get("website"):
                 out.append(f'  Website: {p["website"]}')
             out += [f"  Naver Map: {naver}", f"  Google Maps: {google}", ""]
