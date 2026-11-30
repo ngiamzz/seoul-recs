@@ -30,7 +30,7 @@ const PLACES = [
   {
     name: "Mr Ahn's Craft Makgeolli",
     category: "Bars",
-    note: "Drinks were ok, but the food is excellent and creative — modern fusion.",
+    note: "Drinks were ok, but the food is excellent and creative — modern fusion. Also recommended by a friend who lives there.",
     mapQuery: "Mr Ahn's Craft Makgeolli Seoul",
   },
   {
@@ -39,5 +39,17 @@ const PLACES = [
     area: "Cheongdam",
     note: "Michelin-starred modern Korean. Really nice, and not a crazy price for Michelin.",
     mapQuery: "Jungsik Seoul",
+  },
+  {
+    name: "Pono Buono",
+    category: "Restaurants",
+    note: "Recommended by a friend (we haven't tried it yet).",
+    mapQuery: "Pono Buono Seoul",
+  },
+  {
+    name: "Yoo Yong Wook BBQ Lab",
+    category: "Restaurants",
+    note: "Korean BBQ. Recommended by a friend (we haven't tried it yet).",
+    mapQuery: "유용욱 바베큐 연구소",
   },
 ];
