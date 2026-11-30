@@ -52,4 +52,16 @@ const PLACES = [
     note: "Korean BBQ. Recommended by a friend (we haven't tried it yet).",
     mapQuery: "유용욱 바베큐 연구소",
   },
+  {
+    name: "Oldies Taco",
+    category: "Restaurants",
+    note: "Tacos.",
+    mapQuery: "Oldies Taco Seoul",
+  },
+  {
+    name: "Mongtan",
+    category: "Restaurants",
+    note: "Korean BBQ.",
+    mapQuery: "Mongtan Seoul",
+  },
 ];
